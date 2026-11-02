@@ -268,6 +268,13 @@
       return;
     }
 
+    const cleanPhone = payerPhone.replace(/\D/g, '');
+    if (!payerPhone || cleanPhone.length < 10) {
+      showToast('Please enter a valid 10-digit phone / WhatsApp number', 'warning');
+      inputPayerPhone.focus();
+      return;
+    }
+
     const password = unlockedGroups[activeGroupId];
 
     btnGenerateQr.disabled = true;
@@ -432,6 +439,13 @@
       if (!payerEmail || !payerEmail.includes('@')) {
         showToast('Please enter a valid contributor email address for the confirmation receipt', 'warning');
         inputPayerEmail.focus();
+        return;
+      }
+
+      const cleanPhone = payerPhone.replace(/\D/g, '');
+      if (!payerPhone || cleanPhone.length < 10) {
+        showToast('Please enter a valid 10-digit phone / WhatsApp number', 'warning');
+        inputPayerPhone.focus();
         return;
       }
 

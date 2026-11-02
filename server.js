@@ -113,6 +113,11 @@ app.post('/api/collection/create-qr', async (req, res) => {
       return res.status(400).json({ success: false, message: 'A valid contributor email address is required for sending the confirmation.' });
     }
 
+    const cleanPhone = payerPhone && typeof payerPhone === 'string' ? payerPhone.replace(/\D/g, '') : '';
+    if (!cleanPhone || cleanPhone.length < 10) {
+      return res.status(400).json({ success: false, message: 'A valid 10-digit phone / WhatsApp number is required.' });
+    }
+
     const txnId = generateTxnId(group.id);
     const cleanRemarks = remarks && typeof remarks === 'string' ? remarks.trim().substring(0, 500) : '';
     const noteContent = cleanRemarks 
@@ -219,6 +224,11 @@ app.post('/api/collection/record-cash', async (req, res) => {
 
     if (!payerEmail || !payerEmail.includes('@')) {
       return res.status(400).json({ success: false, message: 'A valid contributor email address is required for sending the confirmation.' });
+    }
+
+    const cleanPhone = payerPhone && typeof payerPhone === 'string' ? payerPhone.replace(/\D/g, '') : '';
+    if (!cleanPhone || cleanPhone.length < 10) {
+      return res.status(400).json({ success: false, message: 'A valid 10-digit phone / WhatsApp number is required.' });
     }
 
     const txnId = generateTxnId(group.id);
