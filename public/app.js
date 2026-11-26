@@ -36,13 +36,14 @@
   const btnGenerateQr = document.getElementById('btn-generate-qr');
   const btnPayCash = document.getElementById('btn-pay-cash');
 
-  // Role Minimum Deposit Configuration (Faculty ₹2,000 min, Residents ₹1,500 min, Others no minimum)
+  // Role Minimum Deposit Configuration (Faculty ₹2,500 min, Senior Resident ₹2,000 min, Junior Resident ₹1,500 min, Others no minimum)
   const ROLE_TIERS = {
-    'HOD': { type: 'faculty', min: 2000, label: 'Faculty Tier' },
-    'Professor': { type: 'faculty', min: 2000, label: 'Faculty Tier' },
-    'Associate Professor': { type: 'faculty', min: 2000, label: 'Faculty Tier' },
-    'Additional Professor': { type: 'faculty', min: 2000, label: 'Faculty Tier' },
-    'Senior Resident': { type: 'resident', min: 1500, label: 'Resident Tier' },
+    'HOD': { type: 'faculty', min: 2500, label: 'Faculty Tier' },
+    'Professor': { type: 'faculty', min: 2500, label: 'Faculty Tier' },
+    'Additional Professor': { type: 'faculty', min: 2500, label: 'Faculty Tier' },
+    'Associate Professor': { type: 'faculty', min: 2500, label: 'Faculty Tier' },
+    'Assistant Professor': { type: 'faculty', min: 2500, label: 'Faculty Tier' },
+    'Senior Resident': { type: 'resident', min: 2000, label: 'Resident Tier' },
     'Junior Resident': { type: 'resident', min: 1500, label: 'Resident Tier' },
     'Others': { type: 'others', min: 0, label: 'Others (No Minimum)' }
   };
@@ -692,8 +693,8 @@
     if (roleMinBadge) roleMinBadge.style.display = 'none';
     if (roleMinIndicator) roleMinIndicator.textContent = '';
     inputAmount.value = '';
-    inputAmount.placeholder = '2000';
-    inputAmount.min = '1500';
+    inputAmount.placeholder = '2500';
+    inputAmount.min = '1';
     clearActiveQr();
     inputAmount.focus();
   });

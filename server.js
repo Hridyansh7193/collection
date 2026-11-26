@@ -60,11 +60,12 @@ app.post('/api/auth/group-login', (req, res) => {
 });
 
 const ROLE_MINIMUMS = {
-  'HOD': 2000,
-  'Professor': 2000,
-  'Associate Professor': 2000,
-  'Additional Professor': 2000,
-  'Senior Resident': 1500,
+  'HOD': 2500,
+  'Professor': 2500,
+  'Additional Professor': 2500,
+  'Associate Professor': 2500,
+  'Assistant Professor': 2500,
+  'Senior Resident': 2000,
   'Junior Resident': 1500,
   'Others': 0
 };
@@ -94,7 +95,7 @@ app.post('/api/collection/create-qr', async (req, res) => {
     if (!role || ROLE_MINIMUMS[role] === undefined) {
       return res.status(400).json({ 
         success: false, 
-        message: 'Please select a valid Designation / Role (HOD, Professor, Associate Professor, Additional Professor, Senior Resident, Junior Resident, or Others).' 
+        message: 'Please select a valid Designation / Role (HOD, Professor, Additional Professor, Associate Professor, Assistant Professor, Senior Resident, Junior Resident, or Others).' 
       });
     }
 
@@ -207,7 +208,7 @@ app.post('/api/collection/record-cash', async (req, res) => {
     if (!role || ROLE_MINIMUMS[role] === undefined) {
       return res.status(400).json({ 
         success: false, 
-        message: 'Please select a valid Designation / Role (HOD, Professor, Associate Professor, Additional Professor, Senior Resident, Junior Resident, or Others).' 
+        message: 'Please select a valid Designation / Role (HOD, Professor, Additional Professor, Associate Professor, Assistant Professor, Senior Resident, Junior Resident, or Others).' 
       });
     }
 
